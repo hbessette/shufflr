@@ -1,0 +1,192 @@
+.gamelist-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  height: var(--content-vh);
+  overflow: hidden;
+}
+
+.gamelist-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.gamelist-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  flex: 1;
+}
+
+.gamelist-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.gamelist-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Filter bar */
+.gamelist-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.35rem;
+}
+
+.gamelist-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-right: 0.75rem;
+  border-right: 1px solid var(--color-border);
+}
+
+.gamelist-filter-group--no-border {
+  border-right: none;
+  padding-right: 0;
+  margin-left: auto;
+}
+
+.gamelist-filter-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-subtle);
+  margin-right: 0.2rem;
+  white-space: nowrap;
+}
+
+.gamelist-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.gamelist-filter-btn:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+.gamelist-filter-btn.active {
+  background: var(--color-surface-raised);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.gamelist-filter-btn.status-waiting.active {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.gamelist-filter-btn.status-active.active {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.gamelist-sections {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.gamelist-section {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.35rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.gamelist-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+  position: sticky;
+  top: 0;
+  background: var(--color-surface);
+  z-index: 1;
+}
+
+.gamelist-count {
+  margin-left: auto;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  letter-spacing: 0;
+}
+
+.gamelist-section-loading {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.gamelist-section-loading--fill {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: none;
+  padding: 0;
+}
+
+.gamelist-empty {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.gamelist-empty-section {
+  padding: 1.25rem;
+  color: var(--color-subtle);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .gamelist-page {
+    padding: 1rem;
+  }
+
+  .gamelist-sections {
+    flex-direction: column;
+  }
+}

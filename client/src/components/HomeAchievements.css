@@ -1,0 +1,63 @@
+.achievement-count {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.achievement-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.achievement-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--color-border);
+  transition: background 0.15s;
+}
+
+.achievement-item:hover {
+  background: var(--color-surface-raised);
+}
+
+.achievement-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.achievement-desc {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.achievement-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.15rem;
+}
+
+.achievement-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--color-surface-raised);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.achievement-bar-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.achievement-fraction {
+  font-size: 0.75rem;
+  color: var(--color-subtle);
+  white-space: nowrap;
+}

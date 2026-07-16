@@ -1,0 +1,83 @@
+.community-guide {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+button.community-guide-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  background: var(--color-surface-raised);
+  border: none;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: background 0.15s;
+}
+
+button.community-guide-toggle:hover {
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface-raised));
+}
+
+.community-guide-toggle-label {
+  flex: 1;
+}
+
+.community-guide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--color-surface);
+}
+
+.community-guide-section {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+button.community-guide-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-surface-raised);
+  border: none;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: background 0.15s;
+}
+
+button.community-guide-section-header:hover {
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface-raised));
+}
+
+.community-guide-chevron {
+  display: inline-block;
+  transition: transform 0.15s ease;
+  font-size: 0.7rem;
+  color: var(--color-muted);
+}
+
+.community-guide-chevron[data-open="true"] {
+  transform: rotate(90deg);
+}
+
+.community-guide-section-body {
+  padding: 0.5rem 0.75rem 0.6rem 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--color-muted);
+  background: var(--color-surface);
+}

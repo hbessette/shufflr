@@ -1,0 +1,567 @@
+/* Shared table UI for Crazy Eights, Switch, President */
+
+.cardGameShell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cardTableRoot {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: transparent;
+}
+
+/* ── Winner banner ───────────────────────────────────── */
+.winnerBanner {
+  text-align: center;
+  font-size: clamp(1.2rem, 3vw, 1.75rem);
+  font-weight: 800;
+  color: oklch(0.8 0.18 75);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.35rem;
+  border: 1px solid color-mix(in srgb, oklch(0.8 0.18 75) 35%, transparent);
+  background: color-mix(in srgb, oklch(0.8 0.18 75) 8%, var(--color-surface));
+}
+
+/* ── Turn status ─────────────────────────────────────── */
+.tableStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem 0.6rem;
+  font-weight: 600;
+  padding: 0.25rem 0;
+}
+
+.tableStatusLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-subtle);
+}
+
+.tableStatusName {
+  font-size: 1rem;
+  color: var(--color-primary);
+}
+
+/* ── Board ───────────────────────────────────────────── */
+.cardTableBoard {
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, 920px);
+  height: clamp(440px, 56vw, 560px);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  overflow: visible;
+}
+
+/* ── Felt oval ───────────────────────────────────────── */
+.ovalTable {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(72%, 420px);
+  height: min(58%, 360px);
+  border-radius: 50%;
+  border: 10px solid #5d4037;
+  box-shadow:
+    inset 0 0 0 3px #3e2723,
+    inset 0 0 32px #00000066,
+    0 2px 12px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ovalTableFelt {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 100% 80% at 50% 38%, #2e7248 0%, #1a4d2e 42%, #0f3320 100%);
+}
+
+.tableFeltContent {
+  position: absolute;
+  left: 50%;
+  top: 65%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+/* ── Piles ───────────────────────────────────────────── */
+.pileRow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 1.25rem;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.pileBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cardPile {
+  min-width: 92px;
+  min-height: 128px;
+  border-radius: 0.65rem;
+  border: 2px solid #333;
+  background: linear-gradient(180deg, #ffffff 0%, #ececec 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-weight: 600;
+  color: #111;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.cardPile:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.discardPile {
+  cursor: default;
+}
+
+.pileTitleOutside {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(220, 255, 220, 0.85);
+  text-shadow: 0 1px 3px #000;
+  font-weight: 700;
+}
+
+.pileCenter {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.pileCorner {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.45rem;
+  font-size: 0.85rem;
+  color: #444;
+}
+
+.pileCornerTop {
+  right: 0.5rem;
+  top: 0.45rem;
+}
+
+.pileCornerBottom {
+  left: 0.5rem;
+  bottom: 0.45rem;
+  right: auto;
+  top: auto;
+}
+
+.pileBadge {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #444;
+}
+
+.pileValid {
+  border-color: oklch(0.78 0.18 75);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, oklch(0.78 0.18 75) 45%, transparent),
+    0 6px 20px color-mix(in srgb, oklch(0.78 0.18 75) 25%, transparent);
+}
+
+/* ── Seats ───────────────────────────────────────────── */
+.seat {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: min(200px, 28vw);
+  pointer-events: none;
+}
+
+.seat.seatBottom {
+  flex-direction: column-reverse;
+}
+
+.seatName {
+  pointer-events: auto;
+}
+
+.seatOpponentHand {
+  display: flex;
+  justify-content: center;
+  padding: 0.1rem 0;
+}
+
+.seatDealerRibbon {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #1a1a1a;
+  background: linear-gradient(180deg, oklch(0.88 0.04 260) 0%, oklch(0.76 0.06 255) 100%);
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.seatTurnRibbon {
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1a1a1a;
+  background: linear-gradient(180deg, oklch(0.85 0.2 80) 0%, oklch(0.75 0.2 75) 100%);
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.seatTurn .seatName a {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Opponent card stack */
+.opponentHandWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.opponentHandTotal {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.opponentHandStack {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.opponentHandEmpty {
+  font-size: 0.9rem;
+  color: var(--color-subtle);
+}
+
+.opponentCardBack {
+  width: 26px;
+  height: 38px;
+  border-radius: 4px;
+  border: 2px solid #555;
+  background: linear-gradient(135deg, #1e3a5f 0%, #0f2035 100%);
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+  margin-left: -14px;
+}
+
+.opponentCardBack:first-child {
+  margin-left: 0;
+}
+
+/* Seat name colors — bright enough on dark background */
+.seatNameOutside {
+  margin: 0;
+  width: 150px;
+  text-align: center;
+}
+
+.seatLeft .seatNameOutside {
+  text-align: right;
+  transform: translateX(-12px);
+}
+
+.seatRight .seatNameOutside {
+  text-align: left;
+  transform: translateX(12px);
+}
+
+.cardTableBoard[data-player-count="3"] .seat.seatLeft {
+  transform: translate(calc(-50% - 20px), -50%);
+}
+
+.cardTableBoard[data-player-count="3"] .seat.seatRight {
+  transform: translate(calc(-50% + 20px), -50%);
+}
+
+.seatName a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-shadow: 0 1px 3px #000;
+}
+
+.seatName a:hover {
+  text-decoration: underline;
+}
+
+.seatNameColor0 a {
+  color: #64b5f6;
+}
+.seatNameColor1 a {
+  color: #ce93d8;
+}
+.seatNameColor2 a {
+  color: #a5d6a7;
+}
+.seatNameColor3 a {
+  color: #f48fb1;
+}
+.seatNameColor4 a {
+  color: #80cbc4;
+}
+.seatNameColor5 a {
+  color: #fff176;
+}
+.seatNameColor6 a {
+  color: #ffcc80;
+}
+.seatNameColor7 a {
+  color: #80deea;
+}
+
+/* ── My hand ─────────────────────────────────────────── */
+.myHandSection {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding: 0.85rem 0.65rem 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.myHandEmpty {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  color: var(--color-subtle);
+  font-size: 0.9rem;
+}
+
+.myHandHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.myHandTitle {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-subtle);
+}
+
+.myHandHint {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.myHandRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* ── Hand cards (stay white — cards are naturally white) ─ */
+.handCard {
+  border: 2px solid #bbb;
+  border-radius: 0.6rem;
+  background: #fff;
+  min-width: 76px;
+  min-height: 108px;
+  flex-shrink: 0;
+  font-size: 1rem;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  color: #111;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.handCard:not(:disabled):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.handCardMuted {
+  opacity: 0.65;
+  box-shadow: none;
+}
+
+.handCard:disabled {
+  cursor: not-allowed;
+}
+
+.handSuit {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.handRank {
+  position: absolute;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #222;
+}
+
+.handRankTop {
+  right: 0.45rem;
+  top: 0.4rem;
+}
+
+.handRankBottom {
+  left: 0.45rem;
+  bottom: 0.4rem;
+}
+
+.redSuit {
+  color: #c62828;
+}
+.blackSuit {
+  color: #111;
+}
+
+/* ── Valid / selected cards ──────────────────────────── */
+.handCard.validCard {
+  border-color: oklch(0.78 0.18 75);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, oklch(0.78 0.18 75) 45%, transparent),
+    0 8px 22px color-mix(in srgb, oklch(0.78 0.18 75) 25%, transparent);
+  opacity: 1;
+  transform: translateY(-6px);
+  z-index: 2;
+  animation: validCardPulse 2.2s ease-in-out infinite;
+}
+
+.handCard.validCard:hover:not(:disabled) {
+  transform: translateY(-8px);
+}
+
+.handCardSelected {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 12%, #fff);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--color-primary) 45%, transparent),
+    0 10px 26px color-mix(in srgb, var(--color-primary) 25%, transparent);
+  transform: translateY(-8px);
+}
+
+@keyframes validCardPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, oklch(0.78 0.18 75) 45%, transparent),
+      0 8px 22px color-mix(in srgb, oklch(0.78 0.18 75) 22%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, oklch(0.85 0.2 78) 55%, transparent),
+      0 10px 28px color-mix(in srgb, oklch(0.78 0.18 75) 32%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handCard.validCard {
+    animation: none;
+  }
+}
+
+/* ── Game meta / suit picker ─────────────────────────── */
+.cardGameMeta {
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin-bottom: 0.25rem;
+}
+
+.suitPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+.suitPickerBelowHand {
+  margin-top: 0.65rem;
+  width: 100%;
+  align-self: stretch;
+  box-sizing: border-box;
+}
+
+.suitPickerRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+}

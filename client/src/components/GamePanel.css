@@ -1,0 +1,240 @@
+.gamePanel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: var(--content-vh);
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Roster (top section) ────────────────────────────── */
+.gameRoster {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.gameRoster-header {
+  display: flex;
+  align-items: center;
+}
+
+.gameRoster-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gameRoster-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.gameRoster-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--color-subtle);
+}
+
+.gameRoster-action {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.gameRoster-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ── Player list ─────────────────────────────────────── */
+.gameRoster-players {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.gameRoster-players-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-subtle);
+  cursor: default;
+}
+
+.gameRoster-list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding-top: 0.4rem;
+  z-index: 10;
+  flex-direction: column;
+  gap: 0;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 0.35rem;
+  min-width: 10rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.gameRoster-players:hover .gameRoster-list {
+  display: flex;
+}
+
+.gameRoster-player {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.gameRoster-player:last-child {
+  border-bottom: none;
+}
+
+.gameRoster-player-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-subtle);
+  width: 1.5rem;
+  flex-shrink: 0;
+}
+
+.gameRoster-player-you {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.gameRoster-waiting {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-style: italic;
+  padding: 0.4rem 0.75rem;
+}
+
+/* ── Game frame ──────────────────────────────────────── */
+.gameFrame {
+  min-height: 0;
+  overflow: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.gameFrame--waiting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+}
+
+.gameFrame-waiting-msg {
+  font-size: 0.9rem;
+  color: var(--color-subtle);
+}
+
+/* ── Bot controls ────────────────────────────────────── */
+.gameRoster-bots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.gameRoster-bot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  min-width: 2.5rem;
+  justify-content: center;
+}
+
+.gameRoster-bot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
+  padding: 0;
+}
+
+.gameRoster-bot-btn:hover:not(:disabled) {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface-raised));
+}
+
+.gameRoster-bot-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.gameRoster-player-bot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* ── Seat-swap controls ──────────────────────────────── */
+.gameRoster-seat-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-left: auto;
+}
+
+.gameRoster-seat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.2rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-muted);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.gameRoster-seat-btn:hover:not(:disabled) {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.gameRoster-seat-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}

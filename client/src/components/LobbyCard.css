@@ -1,0 +1,86 @@
+.lobbyCard {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 0;
+  gap: 0.4rem;
+  transition: background 0.15s;
+}
+
+.lobbyCard:last-child {
+  border-bottom: none;
+}
+
+.lobbyCard:hover {
+  background: var(--color-surface-raised);
+}
+
+.lobbyCardRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lobbyCard .mid {
+  flex: 1;
+  min-width: 0;
+}
+
+.lobbyCard .mid > div:first-child {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lobbyCard .mid .smallAndGray {
+  font-size: 0.78rem;
+  color: var(--color-subtle);
+}
+
+.lobbyCard .playerCount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.lobbyCard .smallAndGray {
+  font-size: 0.8rem;
+  color: var(--color-subtle);
+}
+
+/* Lobby status badge */
+.lobbyCard .lobbyStatus {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  background: var(--color-surface-raised);
+  text-transform: capitalize;
+}
+
+/* kick controls */
+.kickRow {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding-left: 4.25rem;
+}
+
+.kickEntry {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}

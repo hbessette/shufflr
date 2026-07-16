@@ -1,0 +1,136 @@
+.communities-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  height: var(--content-vh);
+  overflow: hidden;
+}
+
+.communities-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.communities-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  flex: 1;
+}
+
+.communities-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Card */
+.communities-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Tabs */
+.communities-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.communities-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.25rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.communities-tab:hover {
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+}
+
+.communities-tab.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  font-weight: 600;
+}
+
+.communities-tab-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0 0.4rem;
+  color: var(--color-subtle);
+  margin-left: 0.1rem;
+}
+
+.communities-tab.active .communities-tab-count {
+  border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  color: var(--color-primary);
+}
+
+.communities-tab-count--pending {
+  border-color: color-mix(in srgb, var(--color-warning) 30%, transparent);
+  color: var(--color-warning);
+}
+
+.communities-tab.active .communities-tab-count--pending {
+  border-color: color-mix(in srgb, var(--color-warning) 50%, transparent);
+  color: var(--color-warning);
+}
+
+/* List body */
+.communities-card > div[role="list"] {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.communities-empty {
+  padding: 1.25rem;
+  color: var(--color-subtle);
+  font-size: 0.875rem;
+  flex: 1;
+}
+
+.communities-link-btn {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.communities-link-btn:hover {
+  color: var(--color-primary-hover);
+}
+
+@media (max-width: 768px) {
+  .communities-page {
+    padding: 1rem;
+  }
+}

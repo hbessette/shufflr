@@ -1,0 +1,74 @@
+div.rulesContainer {
+  overflow-x: clip;
+  overflow-y: scroll;
+}
+
+div.rulesScroller {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.rulesOverview {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  line-height: 1.45;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  background-color: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.rulesSection {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+button.rulesSectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  background: var(--color-surface-raised);
+  border: none;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: background 0.15s;
+}
+
+button.rulesSectionHeader:hover {
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface-raised));
+}
+
+.rulesSectionChevron {
+  display: inline-block;
+  transition: transform 0.15s ease;
+  font-size: 0.7rem;
+  color: var(--color-muted);
+}
+
+.rulesSectionChevron[data-open="true"] {
+  transform: rotate(90deg);
+}
+
+ul.rulesSectionList {
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.6rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: var(--color-surface);
+}
+
+ul.rulesSectionList li {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+}

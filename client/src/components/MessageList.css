@@ -1,0 +1,60 @@
+div.chatWindow {
+  overflow-x: clip;
+  overflow-y: scroll;
+}
+
+div.chatScroller {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+div.chatScroller .chatMeta {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--gray-foreground);
+}
+
+div.chatScroller .chatMoveLog {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-blue-light);
+  background-color: var(--color-navy);
+  padding-block: 0.4rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border-strong);
+}
+
+div.chatScroller .chatSender {
+  font-size: 0.75rem;
+  color: var(--gray-foreground);
+}
+
+div.chatScroller .chatMe .chatSender {
+  font-size: 0.75rem;
+  color: var(--gray-foreground);
+  text-align: right;
+}
+
+div.chatScroller .chatContent {
+  width: 75%;
+  max-width: max-content;
+  margin-right: auto;
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+div.chatScroller .chatMe .chatContent {
+  margin-right: 0;
+  margin-left: auto;
+  background-color: var(--color-navy);
+  color: var(--color-blue-light);
+  border: 1px solid var(--color-navy-light);
+}

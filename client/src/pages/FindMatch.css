@@ -1,0 +1,159 @@
+.findmatch-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.findmatch-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.findmatch-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.findmatch-subtitle {
+  font-size: 0.85rem;
+  color: var(--color-subtle);
+  margin: 0;
+}
+
+/* Player count selector */
+.findmatch-players {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.findmatch-players-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.findmatch-players-btns {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.findmatch-player-btn {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.findmatch-player-btn:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+.findmatch-player-btn.active {
+  background: var(--color-surface-raised);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Footer / actions */
+.findmatch-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.findmatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+}
+
+/* Searching state */
+.findmatch-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.findmatch-status-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.findmatch-timer {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.findmatch-spin {
+  animation: spin 1s linear infinite;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* Matched state */
+.findmatch-status--matched {
+  flex-direction: row;
+  align-items: center;
+  border-color: color-mix(in srgb, var(--color-success) 40%, transparent);
+  background: color-mix(in srgb, var(--color-success) 8%, var(--color-surface));
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+/* Cancel button */
+.findmatch-cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: none;
+  border: 1px solid color-mix(in srgb, var(--color-danger) 50%, transparent);
+  border-radius: 0.25rem;
+  color: var(--color-danger);
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.15s;
+}
+
+.findmatch-cancel:hover {
+  background: color-mix(in srgb, var(--color-danger) 10%, transparent);
+}

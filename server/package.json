@@ -1,0 +1,32 @@
+{
+  "name": "@shufflr/server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "check": "tsc",
+    "lint": "eslint .",
+    "prettier": "prettier --ignore-path ../.gitignore --check . ",
+    "prettier:fix": "prettier --ignore-path ../.gitignore --write .",
+    "test": "vitest run --coverage",
+    "dev": "nodemon --watch src --exec node ./src/server.ts",
+    "start": "MODE=production node ./src/server.ts",
+    "vitest": "vitest"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/supertest": "^6.0.3",
+    "@vitest/coverage-v8": "^4.0.18",
+    "nodemon": "^3.1.11",
+    "supertest": "^7.2.2",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "@shufflr/shared": "^1.0.0",
+    "@keyv/mongo": "^3.1.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "keyv": "^5.5.5",
+    "socket.io": "^4.8.1",
+    "zod": "^4.3.6"
+  }
+}

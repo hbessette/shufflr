@@ -1,0 +1,161 @@
+.stats-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+.stats-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stats-heading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.stats-subheading {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.stats-privacy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.stats-loading {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.stats-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ELO table */
+.stats-table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 420px;
+  font-size: 0.875rem;
+}
+
+.stats-table th {
+  text-align: left;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--color-border-strong);
+  font-weight: 600;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stats-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.stats-table tr:last-child td {
+  border-bottom: none;
+}
+
+.stats-elo {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Game breakdown */
+.stats-breakdown-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stats-breakdown-item {
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 0.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface-raised);
+}
+
+.stats-breakdown-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.stats-game-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  flex: 1;
+}
+
+.stats-wld {
+  display: flex;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.stats-win {
+  color: var(--color-secondary);
+}
+
+.stats-loss {
+  color: var(--color-danger);
+}
+
+.stats-draw {
+  color: var(--color-muted);
+}
+
+.stats-time {
+  font-size: 0.8rem;
+  color: var(--color-subtle);
+}
+
+.stats-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.stats-chart-header .stats-subheading {
+  margin: 0;
+}
+
+.stats-chart-select {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.stats-chart {
+  margin-top: 0.75rem;
+  height: 90px;
+}

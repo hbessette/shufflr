@@ -1,0 +1,87 @@
+.achievements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.achievement {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--color-border);
+  border-radius: 0 0.25rem 0.25rem 0;
+  background: var(--color-surface-raised);
+  opacity: 0.65;
+  transition: opacity 0.15s;
+}
+
+.achievement--unlocked {
+  border-left-color: var(--color-success);
+  opacity: 1;
+}
+
+.achievement-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.achievement-check {
+  color: var(--color-success);
+  font-size: 0.8rem;
+}
+
+.achievement-desc {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.achievement-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.1rem;
+}
+
+.achievement-progress-bar-track {
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.achievement-progress-bar-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.achievement-progress-label {
+  font-size: 0.75rem;
+  color: var(--color-subtle);
+}
+
+.achievements-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-bottom: 0.25rem;
+}
+
+.achievements-count {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-subtle);
+}

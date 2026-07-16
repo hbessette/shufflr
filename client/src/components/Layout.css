@@ -1,0 +1,43 @@
+.main {
+  display: grid;
+  grid-template-rows: 4rem 1fr;
+  grid-template-columns: 1fr;
+  grid-template-areas: "header" "main";
+  min-height: 100vh;
+  --content-vh: calc(100vh - 4rem);
+}
+
+.main.sidebar-open {
+  grid-template-columns: 200px 1fr;
+  grid-template-areas: "header header" "sidebar main";
+}
+
+.main:not(.sidebar-open) .sideBarNav {
+  display: none;
+}
+
+.right_main {
+  grid-area: main;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .main {
+    grid-template-columns: 1fr;
+    grid-template-areas: "header" "main";
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 10;
+  }
+}

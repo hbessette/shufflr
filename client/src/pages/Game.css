@@ -1,0 +1,139 @@
+.gameContainer {
+  display: flex;
+  height: var(--content-vh);
+  min-height: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Game panel fills remaining space */
+.gameContainer > .gamePanel {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Drag handle + collapse toggle */
+.game-divider {
+  width: 12px;
+  flex-shrink: 0;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  cursor: col-resize;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  position: relative;
+  z-index: 1;
+}
+
+.game-divider:hover {
+  background: var(--color-surface-raised);
+}
+
+.game-divider-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.35rem 0.2rem;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+
+.game-divider-toggle:hover {
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface-raised));
+  border-color: var(--color-primary);
+}
+
+/* Chat / rules side panel */
+.game-chat {
+  width: var(--chat-pct, 40%);
+  flex-shrink: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-left: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Side tabs ───────────────────────────────────────── */
+.side-tabs {
+  display: flex;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.side-tab {
+  flex: 1;
+  padding: 0.5rem 0;
+  background: var(--color-surface);
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.side-tab:hover {
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+}
+
+.side-tab--active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.side-tab-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.side-tab-content .chatContainer,
+.side-tab-content .rulesContainer {
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .gameContainer {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .gameContainer > .gamePanel {
+    height: auto;
+  }
+
+  .game-divider {
+    width: 100%;
+    height: 12px;
+    cursor: row-resize;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    flex-direction: row;
+  }
+
+  .game-chat {
+    width: 100%;
+    height: 360px;
+  }
+}

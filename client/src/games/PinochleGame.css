@@ -1,0 +1,86 @@
+.pinochleSpectatorMsg {
+  text-align: center;
+  color: var(--color-subtle);
+  margin: 2rem 0;
+}
+
+/* ── Scoreboard ─────────────────────────────────────────────────────────────── */
+
+.pinochleScoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 0.6rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+.pinochleScoreTeam {
+  text-align: center;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.pinochleScoreTeam.myTeam {
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.pinochleScoreTeamName {
+  font-size: 0.7rem;
+  color: var(--color-subtle);
+  margin-bottom: 0.1rem;
+}
+
+.pinochleScoreValue {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.pinochleScoreDenom {
+  font-size: 0.65rem;
+  color: var(--color-subtle);
+}
+
+.pinochleScoreMeld {
+  font-size: 0.65rem;
+  color: var(--color-subtle);
+}
+
+.pinochleTrumpInfo {
+  border-left: 1px solid var(--color-border);
+  padding-left: 1rem;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.pinochleTrumpIcon {
+  font-size: 1.4rem;
+}
+
+.pinochleTrumpBid {
+  font-size: 0.6rem;
+  color: var(--color-subtle);
+  margin-top: 0.1rem;
+}
+
+/* ── Phase controls ──────────────────────────────────────────────────────────── */
+
+.pinochleBidRow {
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pinochleBidInput {
+  width: 5rem;
+  padding: 0.3rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--color-border);
+}
+
+.pinochleMeldRow {
+  margin-bottom: 0.3rem;
+}

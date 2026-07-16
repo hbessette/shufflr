@@ -1,0 +1,241 @@
+/* Shared layout for Nim and Guess simple games */
+
+.simpleGame {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Rules accordion ─────────────────────────────────── */
+.simpleGame-rules {
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.simpleGame-rules summary {
+  padding: 0.6rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-subtle);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.simpleGame-rules summary::-webkit-details-marker {
+  display: none;
+}
+
+.simpleGame-rules summary::before {
+  content: "▶ ";
+  font-size: 0.65rem;
+  margin-right: 0.3rem;
+  transition: transform 0.15s;
+}
+
+.simpleGame-rules[open] summary::before {
+  content: "▼ ";
+}
+
+.simpleGame-rules summary:hover {
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+}
+
+.simpleGame-rulesList {
+  margin: 0;
+  padding: 0.5rem 1.25rem 0.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  border-top: 1px solid var(--color-border);
+}
+
+.simpleGame-rulesHint {
+  margin: 0 0.85rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* ── Section card ────────────────────────────────────── */
+.simpleGame-section {
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Nim pile ────────────────────────────────────────── */
+.nim-pile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 1rem 0 0.5rem;
+}
+
+.nim-pileCount {
+  font-size: clamp(3.5rem, 12vw, 5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--color-primary);
+  letter-spacing: -0.04em;
+}
+
+.nim-pileLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-subtle);
+}
+
+/* ── Status line ─────────────────────────────────────── */
+.simpleGame-status {
+  margin: 0;
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.simpleGame-statusLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-subtle);
+  font-weight: 600;
+}
+
+.simpleGame-statusName {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ── Winner banner ───────────────────────────────────── */
+.simpleGame-winner {
+  margin: 0;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: oklch(0.8 0.18 75);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.35rem;
+  border: 1px solid color-mix(in srgb, oklch(0.8 0.18 75) 35%, transparent);
+  background: color-mix(in srgb, oklch(0.8 0.18 75) 8%, var(--color-surface));
+}
+
+/* ── Action buttons ──────────────────────────────────── */
+.simpleGame-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+/* ── Player list ─────────────────────────────────────── */
+.simpleGame-playerList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+
+.simpleGame-playerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.simpleGame-playerRow:last-child {
+  border-bottom: none;
+}
+
+.simpleGame-playerName {
+  font-weight: 700;
+  color: var(--color-text);
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.simpleGame-playerWinner {
+  color: oklch(0.8 0.18 75);
+}
+
+.simpleGame-playerStatus {
+  font-size: 0.825rem;
+  color: var(--color-subtle);
+  text-align: right;
+}
+
+/* ── Waiting state ───────────────────────────────────── */
+.simpleGame-waiting {
+  margin: 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* ── Guess form ──────────────────────────────────────── */
+.simpleGame-guessForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.simpleGame-sliderWrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.simpleGame-sliderValue {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--color-primary);
+  letter-spacing: -0.03em;
+  min-width: 3ch;
+  text-align: center;
+}
+
+.simpleGame-slider {
+  width: 100%;
+  max-width: 380px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  height: 6px;
+}
+
+.simpleGame-sliderRange {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 380px;
+  font-size: 0.72rem;
+  color: var(--color-subtle);
+  font-weight: 600;
+}

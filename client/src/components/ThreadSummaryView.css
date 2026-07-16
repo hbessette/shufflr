@@ -1,0 +1,49 @@
+.threadSummary {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.threadSummary:last-child {
+  border-bottom: none;
+}
+
+.threadSummary:hover {
+  background: var(--color-surface-raised);
+}
+
+.threadSummary-replies {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: 3.5rem;
+  flex-shrink: 0;
+  color: var(--color-subtle);
+  font-size: 0.8rem;
+}
+
+.threadSummary-title {
+  flex: 1;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.threadSummary:hover .threadSummary-title {
+  color: var(--color-primary);
+}
+
+.threadSummary-meta {
+  font-size: 0.8rem;
+  color: var(--color-subtle);
+  white-space: nowrap;
+  flex-shrink: 0;
+}

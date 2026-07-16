@@ -1,0 +1,65 @@
+.gamepicker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.gamepicker-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.gamepicker-card:hover:not(:disabled) {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+}
+
+.gamepicker-card:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gamepicker-card.selected {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+}
+
+.gamepicker-card-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.gamepicker-card.selected .gamepicker-card-name {
+  color: var(--color-primary);
+}
+
+.gamepicker-card-desc {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.gamepicker-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--color-subtle);
+  margin-top: 0.25rem;
+}
+
+.gamepicker-card.selected .gamepicker-card-meta {
+  color: color-mix(in srgb, var(--color-primary) 70%, var(--color-subtle));
+}

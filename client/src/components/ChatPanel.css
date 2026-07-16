@@ -1,0 +1,12 @@
+div.chatContainer {
+  display: grid;
+  grid-template-rows: 1fr min-content;
+  height: 100%;
+  min-height: 0;
+}
+
+@media (max-width: 768px) {
+  div.chatContainer {
+    height: 360px;
+  }
+}
